@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// Served from GitHub Pages at https://developerhasan99.github.io/nuolab/.
-// When a custom domain is connected, set `site` to it and remove `base`.
+// Production domain is nuolab.dev. The deploy workflow passes SITE_URL / BASE_PATH
+// from GitHub Pages, so the same build also works at developerhasan99.github.io/nuolab
+// until the custom domain is connected (base path is then empty automatically).
 export default defineConfig({
-  site: 'https://developerhasan99.github.io',
-  base: '/nuolab',
+  site: process.env.SITE_URL || 'https://nuolab.dev',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
 });
