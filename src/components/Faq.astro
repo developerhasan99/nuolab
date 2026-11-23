@@ -1,0 +1,142 @@
+---
+const faqs = [
+  {
+    q: 'What kind of projects do you take on?',
+    a: 'SaaS products, web apps and internal tools. Usually for founders and small teams who need a whole product built and run, not one isolated piece of it.',
+  },
+  {
+    q: 'Can you take over an existing product?',
+    a: 'Yes. We start with a short review of the code, the infrastructure and the open bugs, then agree with you on what to fix first before adding anything new.',
+  },
+  {
+    q: 'What do you build with?',
+    a: 'TypeScript end to end: React on the front, Node with Hono on the server, PostgreSQL with Drizzle for data, shipped as Docker containers. If you already have a stack that works, we work in it.',
+  },
+  {
+    q: 'Who owns the code?',
+    a: 'You do, from the first commit. The repository, hosting and third-party accounts are set up under your organisation, and we are added as collaborators.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Send an email with a few lines about what you want to build and where it stands today. We’ll reply with questions and set up a call.',
+  },
+];
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption" data-reveal><b>[</b> 05 <b>]</b> FAQ</p>
+      <div>
+        <h2 class="h2" data-split>Questions we get asked.</h2>
+      </div>
+    </div>
+
+    <div class="faq">
+      {
+        faqs.map((f, i) => (
+          <details name="faq" data-reveal>
+            <summary>
+              <span class="caption num">
+                <b>[</b> {pad(i)} <b>]</b>
+              </span>
+              <span class="q">{f.q}</span>
+              <span class="plus" aria-hidden="true" />
+            </summary>
+            <div class="a">
+              <p class="muted">{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .faq {
+      margin-left: calc((100% - 32px) * 0.25 + 32px);
+    }
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 72px 1fr 24px;
+    align-items: center;
+    gap: 12px;
+    padding: 26px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .num {
+    color: var(--faint);
+  }
+  .q {
+    font-size: clamp(18px, 2vw, 21px);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    transition: color 0.2s, transform 0.3s;
+  }
+  summary:hover .q {
+    color: #fff;
+    transform: translateX(4px);
+  }
+  .plus {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    justify-self: end;
+  }
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    inset: 6px 0 auto;
+    height: 1.5px;
+    background: var(--muted);
+    transition: transform 0.35s;
+  }
+  .plus::after {
+    transform: rotate(90deg);
+  }
+  details[open] .plus::after {
+    transform: rotate(0deg);
+  }
+  .a p {
+    padding: 0 36px 28px 84px;
+    max-width: 44em;
+  }
+  @media (max-width: 640px) {
+    summary {
+      grid-template-columns: 1fr 24px;
+    }
+    .num {
+      display: none;
+    }
+    .a p {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+</style>

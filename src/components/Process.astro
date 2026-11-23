@@ -1,0 +1,205 @@
+---
+const steps = [
+  {
+    title: 'Scope',
+    body: 'We start with what the product has to do and who pays for it. You get a written scope, a plan and a clear first milestone before any code is written.',
+    out: ['Written scope', 'Milestone plan', 'Estimate'],
+  },
+  {
+    title: 'Build',
+    body: 'We ship to a live staging link every week. You click through working software, not slides, and change course while it’s still cheap to.',
+    out: ['Weekly releases', 'Staging link', 'Code review on every change'],
+  },
+  {
+    title: 'Launch',
+    body: 'Domains, hosting, analytics and error tracking are set up and tested. We go live together and watch the first real traffic closely.',
+    out: ['Production deploy', 'Analytics', 'Error tracking'],
+  },
+  {
+    title: 'Run',
+    body: 'We stay on for fixes, improvements and the next round of features. Or we hand it all to your team, documented, with nothing locked to us.',
+    out: ['Fixes and upgrades', 'Monitoring', 'Handover docs'],
+  },
+];
+
+const principles = [
+  { title: 'You own everything', body: 'Code, servers, domains and accounts sit in your name from day one.' },
+  { title: 'You talk to the builders', body: 'No account managers. The people writing the code are the people on the call.' },
+  { title: 'Boring, readable tech', body: 'TypeScript and Postgres your next hire can pick up without us in the room.' },
+];
+---
+
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption" data-reveal><b>[</b> 04 <b>]</b> How a project runs</p>
+      <div>
+        <h2 class="h2" data-split>From a scope doc to a running product.</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="pin" data-hscroll>
+    <ol class="track wrap" data-hscroll-track>
+      {
+        steps.map((s, i) => (
+          <li class="step" data-reveal>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="caption">Step {String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{s.title}</h3>
+            <p class="muted">{s.body}</p>
+            <ul>
+              {s.out.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="wrap">
+      <div class="progress" aria-hidden="true"><i data-hscroll-bar></i></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="principles">
+      {
+        principles.map((p) => (
+          <li data-reveal>
+            <h3 class="h3">{p.title}</h3>
+            <p class="muted">{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .process {
+    overflow: hidden;
+  }
+  .pin {
+    position: relative;
+  }
+  .track {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 640px) {
+    .track {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* Desktop: one row, moved sideways by the scroll script while pinned. */
+  @media (min-width: 1000px) {
+    .track {
+      display: flex;
+      gap: 20px;
+      max-width: none;
+      width: max-content;
+      padding-right: 0;
+      margin: 0;
+      padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    }
+    .step {
+      width: 440px;
+      min-height: 460px;
+    }
+    .track::after {
+      content: '';
+      flex: none;
+      width: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    }
+  }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .num {
+    position: absolute;
+    right: 20px;
+    top: 4px;
+    font-size: 132px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px #2a2a30;
+    pointer-events: none;
+  }
+  .step .h3 {
+    margin: 64px 0 12px;
+    font-size: 30px;
+  }
+  .step p {
+    font-size: 16px;
+  }
+  .step ul {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .step ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .step ul li::before {
+    content: '';
+    width: 14px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .progress {
+    display: none;
+    height: 1px;
+    margin-top: 40px;
+    background: var(--line);
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    background: var(--text);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  @media (min-width: 1000px) {
+    .progress {
+      display: block;
+    }
+  }
+
+  .principles {
+    display: grid;
+    gap: 1px;
+    margin-top: clamp(64px, 8vw, 96px);
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (min-width: 900px) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .principles li {
+    padding: 32px 28px;
+    background: var(--surface);
+  }
+  .principles p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+</style>

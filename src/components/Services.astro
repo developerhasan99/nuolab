@@ -1,0 +1,125 @@
+---
+const services = [
+  {
+    title: 'Product engineering',
+    body: 'New SaaS products, from the data model to the billing page. We put a usable first version in front of real users early, then build from what they actually do with it.',
+    tags: ['SaaS', 'Multi-tenant', 'Billing', 'Auth'],
+    icon: 'M4 7h16M4 12h10M4 17h6',
+  },
+  {
+    title: 'Web apps and dashboards',
+    body: 'Admin panels, customer portals and internal tools that people keep open all day. Fast tables, forms that don’t lose your work, and screens that hold up on a cheap phone.',
+    tags: ['Dashboards', 'Portals', 'Internal tools'],
+    icon: 'M4 5h16v14H4zM4 9h16M9 9v10',
+  },
+  {
+    title: 'Integrations',
+    body: 'Couriers, payment gateways, SMS, ad pixels and the other APIs a business runs on. Built to handle retries, timeouts and the other side being down without double-charging anyone.',
+    tags: ['Payments', 'Logistics', 'Webhooks'],
+    icon: 'M8 7h8a4 4 0 0 1 0 8h-1M16 17H8a4 4 0 0 1 0-8h1',
+  },
+  {
+    title: 'Infrastructure',
+    body: 'Hosting, backups, monitoring and deploys for everything we build, set up so that shipping on a Friday is boring. Containers on Cloudflare, Fly.io or your own servers.',
+    tags: ['Docker', 'CI/CD', 'Monitoring'],
+    icon: 'M5 6h14v5H5zM5 13h14v5H5zM8 8.5h.01M8 15.5h.01',
+  },
+];
+---
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption" data-reveal><b>[</b> 03 <b>]</b> What we do</p>
+      <div>
+        <h2 class="h2" data-split>Four things, done properly.</h2>
+      </div>
+    </div>
+
+    <ol class="services">
+      {
+        services.map((s, i) => (
+          <li class="spot" data-reveal>
+            <div class="top">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d={s.icon} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="caption">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="h3">{s.title}</h3>
+            <p class="muted">{s.body}</p>
+            <ul class="tags">
+              {s.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 800px) {
+    .services {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .services > li {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .services > li:hover {
+    border-color: var(--line-strong);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .top svg {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    color: var(--text);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .services > li:hover .top svg {
+    color: var(--accent);
+    border-color: rgb(110 134 255 / 0.4);
+  }
+  .top .caption {
+    color: var(--faint);
+  }
+  .services p {
+    margin-top: 12px;
+    max-width: 34em;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+  .tags li {
+    padding: 4px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../site';
+
+const mail = `mailto:${site.email}`;
+---
+
+<footer class="footer">
+  <div class="wrap foot">
+    <Logo />
+    <nav aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href={mail}>Email</a>
+    </nav>
+    <p class="caption">© {new Date().getFullYear()} Nuolab</p>
+  </div>
+  <div class="mark" aria-hidden="true" data-wordmark>
+    {'nuolab'.split('').map((ch) => <span>{ch}</span>)}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding-block: 32px;
+  }
+  .foot nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .foot nav a {
+    transition: color 0.2s;
+  }
+  .foot nav a:hover {
+    color: var(--text);
+  }
+  .mark {
+    display: flex;
+    justify-content: center;
+    font-size: 27vw;
+    font-weight: 640;
+    line-height: 0.74;
+    letter-spacing: -0.07em;
+    padding-right: 0.07em;
+    background: linear-gradient(180deg, #2a2a30 0%, #0a0a0a 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+  .mark span {
+    display: inline-block;
+  }
+</style>

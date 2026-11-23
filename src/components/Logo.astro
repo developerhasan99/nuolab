@@ -1,7 +1,8 @@
 ---
+import { url } from '../lib/url';
 ---
 
-<a href="/" class="logo" aria-label="Nuolab, home">
+<a href={url()} class="logo" aria-label="Nuolab, home">
   <svg viewBox="0 0 32 32" aria-hidden="true">
     <rect width="32" height="32" rx="8" fill="currentColor"></rect>
     <path d="M9 23V9h3.2l7.6 9.4V9H23v14h-3.2l-7.6-9.4V23z" fill="var(--bg)"></path>
