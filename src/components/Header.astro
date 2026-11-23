@@ -1,0 +1,132 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../site';
+
+const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'Process' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <Logo />
+
+    <nav class="nav" aria-label="Main">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a class="btn btn-primary cta" href={`mailto:${site.email}`}>Start a project</a>
+
+    <details class="menu">
+      <summary aria-label="Menu">
+        <span></span><span></span>
+      </summary>
+      <div class="sheet">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={`mailto:${site.email}`}>Start a project</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after picking a link.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(10 10 10 / 0.78);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .nav {
+    display: none;
+    gap: 34px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .nav a {
+    transition: color 0.2s;
+  }
+  .nav a:hover {
+    color: var(--text);
+  }
+  .cta {
+    display: none;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14.5px;
+  }
+  @media (min-width: 860px) {
+    .nav,
+    .cta {
+      display: flex;
+    }
+    .menu {
+      display: none;
+    }
+  }
+
+  .menu summary {
+    list-style: none;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    cursor: pointer;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu summary span {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.2s;
+  }
+  .menu[open] summary span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .menu[open] summary span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .sheet {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px var(--gutter) 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet a {
+    padding: 14px 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet a:last-child {
+    border: 0;
+    color: var(--accent);
+  }
+</style>
