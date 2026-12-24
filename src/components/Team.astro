@@ -1,0 +1,73 @@
+---
+// Demo people show only in `npm run dev`. Put in real details and delete `demo: true` to publish a person.
+interface Member {
+  name: string;
+  role: string;
+  bio: string;
+  link?: string;
+  demo?: boolean;
+}
+
+const team: Member[] = [
+  { name: 'Demo Person One', role: 'Founder, engineering', bio: 'One line about what they build and run.', demo: true },
+  { name: 'Demo Person Two', role: 'Product design', bio: 'One line about what they design.', demo: true },
+  { name: 'Demo Person Three', role: 'Infrastructure', bio: 'One line about what they keep running.', demo: true },
+];
+
+const shown = team.filter((m) => import.meta.env.DEV || !m.demo);
+const initials = (name: string) => name.split(' ').map((w) => w[0]).slice(-2).join('');
+---
+
+{
+  shown.length > 0 && (
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="caption" data-reveal><b>[</b> Team <b>]</b></p>
+          <div>
+            <h2 class="h2" data-split>The people you’ll work with.</h2>
+          </div>
+        </div>
+        <ul class="team">
+          {shown.map((m) => (
+            <li data-reveal>
+              <span class="avatar" aria-hidden="true">{initials(m.name)}</span>
+              <h3 class="h3">{m.name}</h3>
+              <p class="caption">{m.role}</p>
+              <p class="muted">{m.bio}</p>
+              {m.link && <a href={m.link} target="_blank" rel="noopener">Profile ↗</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+  }
+  .team li {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    align-content: start;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface-2);
+  }
+</style>
