@@ -3,22 +3,27 @@ import Logo from './Logo.astro';
 import { site } from '../site';
 ---
 
-<footer class="wrap">
+<footer class="foot">
+  <div class="wrap inner">
   <Logo />
   <nav aria-label="Footer">
     <a href="#work">Products</a>
     <a href="#services">Services</a>
-    <a href="#process">Process</a>
+    <a href="#process">How we work</a>
     <a href="#team">Team</a>
     <a href="#faq">FAQ</a>
     <a href={`mailto:${site.email}`}>Email</a>
     <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
   </nav>
   <p class="muted">© {new Date().getFullYear()} Nuolab</p>
+  </div>
 </footer>
 
 <style>
-  footer {
+  .foot {
+    background: var(--tint);
+  }
+  .inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -33,6 +38,6 @@ import { site } from '../site';
     gap: 10px 28px;
   }
   nav a:hover {
-    color: var(--accent);
+    color: var(--link);
   }
 </style>

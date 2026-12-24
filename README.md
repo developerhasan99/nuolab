@@ -6,7 +6,7 @@ Website for Nuolab, a software studio. Production domain: https://nuolab.dev (cu
 
 - [Astro](https://astro.build) — static output, zero framework JS; components in `src/components/`
 - Self-hosted Inter via Fontsource
-- No client framework: layout, sticky panels and motion are plain CSS, and respect `prefers-reduced-motion`
+- No client framework: layout is plain CSS
 
 ## Develop
 
@@ -18,7 +18,7 @@ npm run build    # outputs to dist/
 
 - Contact email and site description: `src/site.ts`
 - Colours, type scale, buttons: `src/styles/global.css`
-- Products: `src/products.ts`, artwork in `src/components/Products.astro`
+- Products: `src/products.ts`, pictures in `src/assets/art/<id>.webp` (transparent, rendered in Blender)
 - Team photos: `src/assets/team/<name>.jpg`
 - Testimonials: `src/components/Testimonials.astro` (only `verified: true` is published)
 

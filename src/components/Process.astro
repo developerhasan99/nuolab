@@ -1,118 +1,44 @@
 ---
 const steps = [
-  {
-    title: 'Scope',
-    body: 'We start with what the product has to do and who pays for it. You get a written scope, a plan and a clear first milestone before any code is written.',
-    out: ['Written scope', 'Milestone plan', 'Estimate'],
-  },
-  {
-    title: 'Build',
-    body: 'We ship to a live staging link every week. You click through working software, not slides, and change course while it’s still cheap to.',
-    out: ['Weekly releases', 'Staging link', 'Code review on every change'],
-  },
-  {
-    title: 'Launch',
-    body: 'Domains, hosting, analytics and error tracking are set up and tested. We go live together and watch the first real traffic closely.',
-    out: ['Production deploy', 'Analytics', 'Error tracking'],
-  },
-  {
-    title: 'Run',
-    body: 'We stay on for fixes, improvements and the next round of features. Or we hand it all to your team, documented, with nothing locked to us.',
-    out: ['Fixes and upgrades', 'Monitoring', 'Handover docs'],
-  },
-];
-
-const principles = [
-  { title: 'You own everything', body: 'Code, servers, domains and accounts sit in your name from day one.' },
-  { title: 'You talk to the builders', body: 'The people writing the code are the people on the call.' },
-  { title: 'Boring, readable tech', body: 'TypeScript and Postgres your next hire can pick up without us in the room.' },
+  { title: 'Message us', body: 'Send a few lines or a voice note on WhatsApp.' },
+  { title: 'Get a written plan', body: 'What we’ll build and the estimate, before any work starts.' },
+  { title: 'See it every week', body: 'Try the real software while we build it.' },
+  { title: 'Go live with us', body: 'We launch together and stay on. You own everything.' },
 ];
 ---
 
-<section class="process" id="process">
-  <div class="section wrap">
-    <h2 class="h2">From a scope doc to a running product.</h2>
-    <ol class="steps">
-      {
-        steps.map((s, i) => (
-          <li>
-            <span class="num" aria-hidden="true">{i + 1}</span>
-            <h3 class="h3">{s.title}</h3>
-            <p>{s.body}</p>
-            <ul>
-              {s.out.map((o) => (
-                <li>{o}</li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
-    <ul class="principles">
-      {
-        principles.map((p) => (
-          <li>
-            <h3 class="h3">{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+<section class="section wrap" id="process">
+  <h2 class="h1">How we work</h2>
+  <ol>
+    {
+      steps.map((s) => (
+        <li>
+          <h3 class="h3">{s.title}</h3>
+          <p class="muted">{s.body}</p>
+        </li>
+      ))
+    }
+  </ol>
 </section>
 
 <style>
-  .process {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .process .h2 {
-    max-width: 12em;
-  }
-  .steps {
+  ol {
     display: grid;
-    gap: 48px 32px;
-    margin-top: clamp(48px, 6vw, 96px);
+    gap: 36px;
+    margin-top: clamp(36px, 4.4vw, 64px);
   }
-  .num {
-    display: block;
-    margin-bottom: 20px;
-    font-size: clamp(88px, 9vw, 150px);
-    font-weight: 640;
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: var(--accent);
+  p {
+    max-width: 22em;
+    margin-top: 8px;
+    font-size: 18px;
   }
-  .steps p,
-  .principles p {
-    margin-top: 12px;
-    max-width: 30em;
-    font-size: 17px;
-  }
-  .steps ul {
-    margin-top: 20px;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .principles {
-    display: grid;
-    gap: 32px;
-    margin-top: clamp(64px, 8vw, 120px);
-    padding-top: 40px;
-    border-top: 2px solid var(--bg);
-  }
-  @media (min-width: 640px) {
-    .steps {
+  @media (min-width: 600px) {
+    ol {
       grid-template-columns: 1fr 1fr;
     }
   }
-  @media (min-width: 900px) {
-    .principles {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .steps {
+  @media (min-width: 1000px) {
+    ol {
       grid-template-columns: repeat(4, 1fr);
     }
   }

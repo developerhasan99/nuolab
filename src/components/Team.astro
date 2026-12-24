@@ -17,8 +17,8 @@ const photo = (id: string) =>
   (real[`../assets/team/${id}.jpg`] ?? stock[`../assets/team/preview/${id}.jpg`])?.default;
 ---
 
-<section class="section wrap" id="team">
-  <h2 class="h2">The people you’ll work with.</h2>
+<section class="section wrap tight" id="team">
+  <h2 class="h1">The people you’ll talk to</h2>
   <ul class="team">
     {
       team.map((m) => {
@@ -37,6 +37,9 @@ const photo = (id: string) =>
 </section>
 
 <style>
+  .tight {
+    padding-top: 0;
+  }
   .team {
     display: grid;
     gap: 48px 32px;
@@ -44,15 +47,14 @@ const photo = (id: string) =>
   }
   img {
     width: 100%;
-    aspect-ratio: 8 / 9;
+    aspect-ratio: 1;
     margin-bottom: 24px;
     object-fit: cover;
     border-radius: var(--radius);
-    filter: grayscale(1);
   }
   .role {
     margin: 8px 0 12px;
-    color: var(--accent);
+    color: var(--link);
   }
   .muted {
     max-width: 24em;

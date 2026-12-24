@@ -1,52 +1,27 @@
 ---
 import { site } from '../site';
+import WhatsApp from './WhatsApp.astro';
 ---
 
-<section class="contact" id="contact">
-  <div class="section wrap">
-    <h2 class="h1">Have something to build?</h2>
-    <div class="row">
-      <p class="lead">Tell us what it is in a few lines. We’ll reply with questions, not a sales deck.</p>
-      <div class="actions">
-        <a class="btn dark" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
+<section id="contact">
+  <div class="wrap">
+    <h2 class="h1">Tell us what you need</h2>
+    <div class="actions">
+      <WhatsApp />
+      <a class="btn btn-line" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>
 </section>
 
 <style>
-  .contact {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .contact :focus-visible {
-    outline-color: var(--bg);
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 32px 64px;
-    margin-top: clamp(48px, 7vw, 112px);
+  section {
+    padding-block: clamp(72px, 9vw, 130px);
+    background: var(--tint);
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-  }
-  .btn {
-    border-color: var(--bg);
-  }
-  .dark,
-  .btn:hover {
-    background: var(--bg);
-    color: var(--text);
-  }
-  .dark:hover {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+    gap: 14px;
+    margin-top: 40px;
   }
 </style>

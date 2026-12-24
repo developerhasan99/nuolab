@@ -1,124 +1,32 @@
 ---
 import { products } from '../products';
-import { site } from '../site';
+import Product from './Product.astro';
+import WhatsApp from './WhatsApp.astro';
 ---
 
-<section class="hero wrap">
-  <h1 class="h1">We build software products and keep them running.</h1>
-  <div class="foot">
-    <div class="intro">
-      <p class="lead">
-        Nuolab is a small team of engineers and designers. We take a product from first sketch to paying customers, then
-        stay on to run it.
-      </p>
-      <div class="actions">
-        <a class="btn btn-solid" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn btn-line" href="#work">See our products</a>
-      </div>
-    </div>
-    <ul class="index" aria-label="Our products">
-      {
-        products.map((p) => (
-          <li>
-            <a href={`#${p.id}`} style={`--c:${p.color};--i:${p.ink}`}>
-              <span class="name">{p.name}</span>
-              <span class="kind">{p.kind}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="h1">Software for businesses that sell online</h1>
+    <p class="lead muted">Use one of our products, or tell us what you need and we’ll build it for you.</p>
+    <WhatsApp />
+    <div class="first" id="work"><Product product={products[0]} wide eager /></div>
   </div>
 </section>
 
 <style>
   .hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: clamp(48px, 8vw, 110px);
-    min-height: min(calc(100svh - 72px), 1000px);
-    padding-block: clamp(40px, 6vw, 88px) clamp(40px, 4vw, 64px);
+    padding-top: clamp(44px, 7.4vw, 104px);
+    background: linear-gradient(var(--tint) 62%, var(--bg));
   }
-  .foot {
-    display: grid;
-    gap: 48px;
+  .h1 {
+    max-width: 11.8em;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
+  .lead {
+    max-width: 25em;
+    margin: 26px 0 34px;
   }
-  .index a {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 15px 18px 15px 40px;
-    border-radius: 12px;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-  .index a::before {
-    content: '';
-    position: absolute;
-    left: 12px;
-    width: 16px;
-    height: 16px;
-    border-radius: 5px;
-    background: var(--c);
-  }
-  .index a:hover {
-    background: var(--c);
-    color: var(--i);
-  }
-  .name {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .kind {
-    font-size: 15px;
-    color: var(--muted);
-    text-align: right;
-  }
-  .index a:hover .kind {
-    color: inherit;
-  }
-  @media (max-width: 559px) {
-    .index a {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0;
-      padding: 10px 12px 10px 30px;
-    }
-    .index a::before {
-      left: 0;
-      top: 17px;
-    }
-    .kind {
-      text-align: left;
-    }
-  }
-  @media (min-width: 960px) {
-    .foot {
-      grid-template-columns: 1fr minmax(420px, 0.8fr);
-      align-items: end;
-      gap: 80px;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .h1 {
-      animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(32px);
-    }
+  .first {
+    padding-top: clamp(48px, 6.6vw, 96px);
+    scroll-margin-top: 20px;
   }
 </style>

@@ -7,4 +7,5 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://nuolab.dev',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  devToolbar: { enabled: false },
 });

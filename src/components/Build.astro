@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/art/logo.webp';
+import { wa } from '../site';
+import WhatsApp from './WhatsApp.astro';
+---
+
+<section class="wrap">
+  <div class="card">
+    <Image src={logo} widths={[480, 800, 1200]} sizes="(min-width: 800px) 48vw, 100vw" alt="" />
+    <div class="copy">
+      <h2 class="h1">Need something made for you?</h2>
+      <p>Tell us the problem. We design it, build it and keep it running.</p>
+    </div>
+    <WhatsApp href={wa('Hello Nuolab, I need something made for my business.')} label="Tell us on WhatsApp" />
+  </div>
+</section>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 28px;
+    min-height: 640px;
+    margin-top: clamp(80px, 10vw, 150px);
+    padding: clamp(28px, 4.6vw, 68px);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #0a0a0a;
+    color: #f4f4f2;
+  }
+  .copy,
+  .card :global(.btn) {
+    position: relative;
+    z-index: 1;
+  }
+  .copy p {
+    max-width: 21em;
+    margin-top: 20px;
+    color: #c9cad1;
+  }
+  .h1 {
+    max-width: 8.6em;
+  }
+  /* The render has a black background; lighten drops it. */
+  img {
+    position: absolute;
+    right: -5%;
+    bottom: -40px;
+    width: 110%;
+    max-width: 520px;
+    mix-blend-mode: lighten;
+    mask: linear-gradient(#000 78%, transparent);
+  }
+  .card :global(.btn) {
+    background: var(--accent);
+    color: #0a0a0a;
+  }
+  .card :global(.btn:hover) {
+    background: #8ea1ff;
+  }
+  .card :focus-visible {
+    outline-color: var(--accent);
+  }
+  @media (min-width: 800px) {
+    .card {
+      justify-content: space-between;
+      min-height: 520px;
+    }
+    img {
+      top: 50%;
+      right: 0;
+      bottom: auto;
+      width: 52%;
+      max-width: none;
+      transform: translateY(-50%);
+    }
+  }
+</style>

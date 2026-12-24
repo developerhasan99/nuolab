@@ -2,30 +2,30 @@
 const faqs = [
   {
     q: 'What kind of projects do you take on?',
-    a: 'SaaS products, web apps and internal tools. Usually for founders and small teams who need a whole product built and run, not one isolated piece of it.',
+    a: 'Online stores, dashboards, web apps and tools for your own team. We usually build the whole thing and keep it running.',
   },
   {
-    q: 'Can you take over an existing product?',
-    a: 'Yes. We start with a short review of the code, the infrastructure and the open bugs, then agree with you on what to fix first before adding anything new.',
+    q: 'Can you work on software I already have?',
+    a: 'Yes. We check how it is built and what is broken, then agree with you on what to fix first before adding anything new.',
   },
   {
     q: 'What do you build with?',
     a: 'TypeScript end to end: React on the front, Node with Hono on the server, PostgreSQL with Drizzle for data, shipped as Docker containers. If you already have a stack that works, we work in it.',
   },
   {
-    q: 'Who owns the code?',
-    a: 'You do, from the first commit. The repository, hosting and third-party accounts are set up under your organisation, and we are added as collaborators.',
+    q: 'Who owns the software?',
+    a: 'You do, from the first day. The code, hosting and accounts are set up in your name.',
   },
   {
-    q: 'How do we get started?',
-    a: 'Send an email or a WhatsApp message with a few lines about what you want to build and where it stands today. We’ll reply with questions and set up a call.',
+    q: 'How do I start?',
+    a: 'Send us a WhatsApp message with a few lines about what you need. We’ll reply with questions and set up a call.',
   },
 ];
 ---
 
 <section class="faq" id="faq">
   <div class="section wrap grid">
-    <h2 class="h2">Questions we get asked.</h2>
+    <h2 class="h1">Common questions</h2>
     <div>
       {
         faqs.map((f) => (
@@ -43,15 +43,13 @@ const faqs = [
 </section>
 
 <style>
-  .faq {
-    background: var(--surface);
-  }
   .grid {
+    padding-top: 0;
     display: grid;
     gap: 40px;
   }
   details {
-    border-bottom: 1px solid #3a3a41;
+    border-bottom: 1px solid var(--line);
   }
   summary {
     display: flex;
@@ -69,13 +67,13 @@ const faqs = [
     display: none;
   }
   summary:hover {
-    color: var(--accent);
+    color: var(--link);
   }
   summary span {
     flex: none;
     width: 11px;
     height: 11px;
-    border: solid var(--accent);
+    border: solid var(--link);
     border-width: 0 2.5px 2.5px 0;
     rotate: 45deg;
     transition: rotate 0.25s;
@@ -92,7 +90,7 @@ const faqs = [
       grid-template-columns: 5fr 7fr;
       gap: 72px;
     }
-    .h2 {
+    .h1 {
       position: sticky;
       top: 120px;
       align-self: start;

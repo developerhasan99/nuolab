@@ -1,0 +1,58 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { products } from '../products';
+import { wa } from '../site';
+import WhatsApp from './WhatsApp.astro';
+
+interface Props {
+  product: (typeof products)[number];
+  wide?: boolean;
+  eager?: boolean;
+}
+
+const { product: p, wide = false, eager = false } = Astro.props;
+const art: Record<string, { default: ImageMetadata }> = import.meta.glob('../assets/art/*.webp', { eager: true });
+---
+
+<article id={p.id}>
+  <div class="pic" style={`background:${p.color}`}>
+    <Image
+      src={art[`../assets/art/${p.id}.webp`].default}
+      widths={wide ? [480, 800, 1300, 2000, 2400] : [480, 800, 1200]}
+      sizes={wide ? '(min-width: 1440px) 1290px, 92vw' : '(min-width: 1440px) 590px, (min-width: 760px) 44vw, 92vw'}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      alt={p.alt}
+    />
+  </div>
+  <h3 class="h3">{p.name}</h3>
+  <p class="muted">{p.body}</p>
+  <p class="links">
+    <WhatsApp href={wa(`Hello Nuolab, I want to know more about ${p.name}.`)} label="Ask on WhatsApp" about={p.name} plain />
+    {p.link && <a class="link" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a>}
+  </p>
+</article>
+
+<style>
+  .pic {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  img {
+    width: 100%;
+  }
+  .h3 {
+    margin-top: 26px;
+  }
+  .muted {
+    max-width: 31em;
+    margin-top: 6px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 16px;
+  }
+</style>
