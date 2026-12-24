@@ -1,82 +1,52 @@
 ---
 import { site } from '../site';
-
-const mail = `mailto:${site.email}`;
 ---
 
-<section class="section contact" id="contact">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="caption" data-reveal><b>[</b> Contact <b>]</b></p>
-    <h2 class="contact-title" data-split>Have something to build?</h2>
+<section class="contact" id="contact">
+  <div class="section wrap">
+    <h2 class="h1">Have something to build?</h2>
     <div class="row">
-      <p class="lead" data-reveal>Tell us what it is in a few lines. We’ll reply with questions, not a sales deck.</p>
-      <div class="actions" data-reveal>
-        <a class="btn btn-primary big" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>
-          WhatsApp us
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
-            ><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"></path></svg
-          >
-        </a>
-        <a class="btn btn-ghost big" href={mail} data-magnetic>{site.email}</a>
+      <p class="lead">Tell us what it is in a few lines. We’ll reply with questions, not a sales deck.</p>
+      <div class="actions">
+        <a class="btn dark" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
     </div>
   </div>
 </section>
 
-
-
 <style>
   .contact {
-    position: relative;
-    overflow: hidden;
+    background: var(--accent);
+    color: var(--bg);
   }
-  .glow {
-    position: absolute;
-    right: -10%;
-    bottom: -30%;
-    width: 70vw;
-    max-width: 900px;
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, rgb(110 134 255 / 0.16), transparent);
-    pointer-events: none;
-  }
-  .wrap {
-    position: relative;
-  }
-  .contact-title {
-    margin-top: 28px;
-    max-width: 9em;
-    font-size: clamp(52px, 10vw, 148px);
-    line-height: 0.94;
-    letter-spacing: -0.055em;
-    font-weight: 560;
+  .contact :focus-visible {
+    outline-color: var(--bg);
   }
   .row {
     display: flex;
-    flex-direction: column;
-    gap: 32px;
-    margin-top: 48px;
-  }
-  @media (min-width: 900px) {
-    .row {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-    .actions {
-      flex-shrink: 0;
-    }
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px 64px;
+    margin-top: clamp(48px, 7vw, 112px);
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
-  .big {
-    height: 56px;
-    padding: 0 26px;
-    font-size: 16.5px;
+  .btn {
+    border-color: var(--bg);
   }
-
+  .dark,
+  .btn:hover {
+    background: var(--bg);
+    color: var(--text);
+  }
+  .dark:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
 </style>

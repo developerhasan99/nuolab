@@ -1,11 +1,8 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import { site } from '../site';
 import { url } from '../lib/url';
-import dashboard from '../assets/work/uddokta-dashboard.webp';
 
 interface Props {
   title?: string;
@@ -14,8 +11,7 @@ interface Props {
 
 const { title = `${site.name} — Software studio · ${site.domain}`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: dashboard, width: 1200, format: 'png' });
-const ogImage = new URL(og.src, Astro.site);
+const ogImage = new URL(url('og.png'), Astro.site);
 ---
 
 <!doctype html>
@@ -34,15 +30,6 @@ const ogImage = new URL(og.src, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      // Hide animated elements only when motion will run; un-hide if the script never boots.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('motion');
-        setTimeout(() => {
-          if (!window.__motion) document.documentElement.classList.remove('motion');
-        }, 2500);
-      }
-    </script>
   </head>
   <body>
     <slot />

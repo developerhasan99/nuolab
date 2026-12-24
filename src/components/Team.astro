@@ -17,57 +17,49 @@ const photo = (id: string) =>
   (real[`../assets/team/${id}.jpg`] ?? stock[`../assets/team/preview/${id}.jpg`])?.default;
 ---
 
-<section class="section" id="team">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="caption" data-reveal><b>[</b> Team <b>]</b></p>
-      <div>
-        <h2 class="h2" data-split>The people you’ll work with.</h2>
-      </div>
-    </div>
-    <ul class="team">
-      {
-        team.map((m) => {
-          const src = photo(m.photo);
-          return (
-            <li class="spot" data-reveal>
-              {src && <Image src={src} widths={[400, 800]} sizes="(min-width: 900px) 400px, 90vw" alt={m.name} />}
-              <div class="body">
-                <h3 class="h3">{m.name}</h3>
-                <p class="caption">{m.role}</p>
-                <p class="muted">{m.bio}</p>
-              </div>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </div>
+<section class="section wrap" id="team">
+  <h2 class="h2">The people you’ll work with.</h2>
+  <ul class="team">
+    {
+      team.map((m) => {
+        const src = photo(m.photo);
+        return (
+          <li>
+            {src && <Image src={src} widths={[400, 800]} sizes="(min-width: 900px) 440px, 90vw" alt={m.name} />}
+            <h3 class="h3">{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p class="muted">{m.bio}</p>
+          </li>
+        );
+      })
+    }
+  </ul>
 </section>
 
 <style>
   .team {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-    gap: 24px;
+    gap: 48px 32px;
+    margin-top: clamp(48px, 6vw, 88px);
   }
-  .team li {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .team img {
-    display: block;
+  img {
     width: 100%;
-    height: auto;
     aspect-ratio: 8 / 9;
+    margin-bottom: 24px;
     object-fit: cover;
+    border-radius: var(--radius);
     filter: grayscale(1);
   }
-  .body {
-    display: grid;
-    gap: 10px;
-    padding: 24px 28px 28px;
+  .role {
+    margin: 8px 0 12px;
+    color: var(--accent);
+  }
+  .muted {
+    max-width: 24em;
+  }
+  @media (min-width: 760px) {
+    .team {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import dashboard from '../assets/work/uddokta-dashboard.webp';
+import phone from '../assets/work/uddokta-landing-page.webp';
+import { products } from '../products';
+
+const sparks = ['M0 34l30-14 30 7 30-19 30 5 30-13', 'M0 20l30 10 30-20 30 10 30-14 30 6', 'M0 36l30-6 30-10 30 4 30-14 30-6'];
+---
+
+<section id="work">
+  <div class="wrap head">
+    <h2 class="h2">Four products, all for people who sell online.</h2>
+  </div>
+  <ol class="stack">
+    {
+      products.map((p) => (
+        <li id={p.id} style={`background:${p.color};color:${p.ink}`}>
+          <div class="wrap panel">
+            <div class="copy">
+              <p class="kind">{p.kind}</p>
+              <h3 class="h2">{p.name}</h3>
+              <p class="lead">{p.body}</p>
+              {p.links.length > 0 && (
+                <p class="links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
+            <div class="art">
+              {p.id === 'uddokta' && (
+                <div class="shots">
+                  <Image src={dashboard} widths={[640, 1100, 1600]} sizes="(min-width: 960px) 55vw, 92vw" alt="Uddokta Commerce dashboard with sales, orders and a 14-day chart" />
+                  <Image src={phone} widths={[240, 480]} sizes="200px" alt="A product landing page on a phone, made with Uddokta Commerce" />
+                </div>
+              )}
+              {p.id === 'multi-store' && (
+                <svg viewBox="0 0 640 440" aria-hidden="true">
+                  <rect width="640" height="440" rx="24" fill="#fff" />
+                  <g fill="#5a5d68" font-size="17">
+                    <text x="36" y="52">Store</text>
+                    <text x="236" y="52">Sales</text>
+                    <text x="446" y="52">Orders</text>
+                    <text x="550" y="52">Tickets</text>
+                  </g>
+                  {['Store A', 'Store B', 'Store C'].map((s, i) => (
+                    <g transform={`translate(0 ${76 + i * 118})`}>
+                      <path d="M36 0h568" stroke="#dfe1e8" />
+                      <text x="36" y="66" fill="#101116" font-size="24" font-weight="600">{s}</text>
+                      <path d={sparks[i]} transform="translate(236 38)" fill="none" stroke="#4a62e0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                      {[0, 1, 2, 3].map((b) => (
+                        <rect x={446 + b * 16} y={78 - [18, 32, 26, 40][(b + i) % 4]} width="10" height={[18, 32, 26, 40][(b + i) % 4]} rx="3" fill="#101116" />
+                      ))}
+                      {[0, 1, 2].map((b) => (
+                        <circle cx={558 + b * 20} cy="60" r="7" fill={b <= i ? '#ffb52e' : '#dfe1e8'} />
+                      ))}
+                    </g>
+                  ))}
+                </svg>
+              )}
+              {p.id === 'discounts' && (
+                <svg viewBox="0 0 640 440" aria-hidden="true">
+                  {['Buy 1', 'Buy 2', 'Buy 3'].map((s, i) => (
+                    <g transform={`translate(0 ${i * 150})`}>
+                      <rect x="3" y="3" width="634" height="130" rx="24" fill={i === 1 ? '#101116' : '#fff'} />
+                      <circle cx="62" cy="68" r="17" fill="none" stroke={i === 1 ? '#ffb52e' : '#a9adb8'} stroke-width="5" />
+                      {i === 1 && <circle cx="62" cy="68" r="8" fill="#ffb52e" />}
+                      <text x="106" y="80" fill={i === 1 ? '#fff' : '#101116'} font-size="34" font-weight="600">{s}</text>
+                      {i > 0 && (
+                        <>
+                          <rect x="444" y="40" width="160" height="56" rx="28" fill={i === 1 ? '#ffb52e' : '#ffe3b0'} />
+                          <text x="524" y="76" text-anchor="middle" fill="#101116" font-size="22" font-weight="600">{i === 1 ? 'Save' : 'Save more'}</text>
+                        </>
+                      )}
+                    </g>
+                  ))}
+                </svg>
+              )}
+              {p.id === 'gifts' && (
+                <svg viewBox="0 0 640 440" aria-hidden="true">
+                  <rect width="640" height="440" rx="24" fill="#fff" />
+                  <text x="40" y="70" fill="#101116" font-size="30" font-weight="600">Your cart</text>
+                  {[0, 1].map((i) => (
+                    <g transform={`translate(40 ${104 + i * 84})`}>
+                      <rect width="64" height="64" rx="14" fill="#eceef3" />
+                      <rect x="84" y="16" width={i ? 150 : 190} height="12" rx="6" fill="#a9adb8" />
+                      <rect x="84" y="38" width="80" height="10" rx="5" fill="#dfe1e8" />
+                    </g>
+                  ))}
+                  <rect x="24" y="284" width="592" height="132" rx="20" fill="#ffb9d2" />
+                  <g transform="translate(52 310)">
+                    <rect x="4" y="30" width="72" height="50" rx="6" fill="#d61f69" />
+                    <rect y="16" width="80" height="20" rx="5" fill="#101116" />
+                    <path d="M40 16v64" stroke="#fff" stroke-width="9" />
+                    <path d="M40 15C22 15 14-4 27-6c9-1 13 11 13 21 0-10 4-22 13-21 13 2 5 21-13 21z" fill="none" stroke="#101116" stroke-width="6" />
+                  </g>
+                  <text x="162" y="362" fill="#101116" font-size="30" font-weight="600">Free gift added</text>
+                </svg>
+              )}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .head {
+    padding-block: clamp(72px, 9vw, 140px) clamp(40px, 5vw, 72px);
+  }
+  .head .h2 {
+    max-width: 14em;
+  }
+  .panel {
+    display: grid;
+    gap: 44px;
+    align-items: center;
+    padding-block: 56px 64px;
+  }
+  .kind {
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .copy .lead {
+    margin-top: 26px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 30px;
+    font-weight: 600;
+  }
+  .links a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .links a:hover {
+    text-decoration-thickness: 4px;
+  }
+  .stack :focus-visible {
+    outline-color: currentColor;
+  }
+  .art svg {
+    width: 100%;
+    font-family: var(--sans);
+  }
+  .shots {
+    position: relative;
+    padding: 0 8% 9% 0;
+  }
+  .shots img:first-child {
+    width: 100%;
+    border-radius: 14px;
+  }
+  .shots img:last-child {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25%;
+    border: 5px solid #0a0a0a;
+    border-radius: clamp(14px, 2vw, 28px);
+  }
+  @media (min-width: 960px) {
+    .panel {
+      grid-template-columns: 5fr 7fr;
+      gap: 72px;
+      min-height: min(calc(100svh - 72px), 780px);
+    }
+  }
+  /* Panels slide over each other when a whole one fits on screen. */
+  @media (min-width: 960px) and (min-height: 700px) {
+    .stack li {
+      position: sticky;
+      top: 72px;
+    }
+  }
+</style>

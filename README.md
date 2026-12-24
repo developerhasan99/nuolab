@@ -5,13 +5,8 @@ Website for Nuolab, a software studio. Production domain: https://nuolab.dev (cu
 ## Stack
 
 - [Astro](https://astro.build) — static output, zero framework JS; components in `src/components/`
-- [GSAP](https://gsap.com) + ScrollTrigger + SplitText — scroll-driven animation (`src/scripts/motion.ts`)
-- [Lenis](https://lenis.darkroom.engineering) — smooth scrolling, synced with ScrollTrigger
-- Shiki (built into Astro) — syntax highlighting for the code window
-- Canvas 2D — interactive dot field in the hero (`src/scripts/dots.ts`)
-- Self-hosted Inter and JetBrains Mono via Fontsource
-
-All animation respects `prefers-reduced-motion`, and content stays visible if JavaScript fails to load.
+- Self-hosted Inter via Fontsource
+- No client framework: layout, sticky panels and motion are plain CSS, and respect `prefers-reduced-motion`
 
 ## Develop
 
@@ -23,7 +18,9 @@ npm run build    # outputs to dist/
 
 - Contact email and site description: `src/site.ts`
 - Colours, type scale, buttons: `src/styles/global.css`
-- Case-study images: `src/assets/work/` (optimised at build time)
+- Products: `src/products.ts`, artwork in `src/components/Products.astro`
+- Team photos: `src/assets/team/<name>.jpg`
+- Testimonials: `src/components/Testimonials.astro` (only `verified: true` is published)
 
 ## Deploy
 

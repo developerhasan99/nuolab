@@ -29,25 +29,16 @@ const principles = [
 ];
 ---
 
-<section class="section process" id="process">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="caption" data-reveal><b>[</b> 03 <b>]</b> How a project runs</p>
-      <div>
-        <h2 class="h2" data-split>From a scope doc to a running product.</h2>
-      </div>
-    </div>
-  </div>
-
-  <div class="pin" data-hscroll>
-    <ol class="track wrap" data-hscroll-track>
+<section class="process" id="process">
+  <div class="section wrap">
+    <h2 class="h2">From a scope doc to a running product.</h2>
+    <ol class="steps">
       {
         steps.map((s, i) => (
-          <li class="step" data-reveal>
-            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="caption">Step {String(i + 1).padStart(2, '0')}</span>
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
             <h3 class="h3">{s.title}</h3>
-            <p class="muted">{s.body}</p>
+            <p>{s.body}</p>
             <ul>
               {s.out.map((o) => (
                 <li>{o}</li>
@@ -57,18 +48,12 @@ const principles = [
         ))
       }
     </ol>
-    <div class="wrap">
-      <div class="progress" aria-hidden="true"><i data-hscroll-bar></i></div>
-    </div>
-  </div>
-
-  <div class="wrap">
     <ul class="principles">
       {
         principles.map((p) => (
-          <li data-reveal>
+          <li>
             <h3 class="h3">{p.title}</h3>
-            <p class="muted">{p.body}</p>
+            <p>{p.body}</p>
           </li>
         ))
       }
@@ -78,128 +63,57 @@ const principles = [
 
 <style>
   .process {
-    overflow: hidden;
+    background: var(--text);
+    color: var(--bg);
   }
-  .pin {
-    position: relative;
+  .process .h2 {
+    max-width: 12em;
   }
-  .track {
+  .steps {
     display: grid;
-    gap: 16px;
-  }
-  @media (min-width: 640px) {
-    .track {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  /* Desktop: one row, moved sideways by the scroll script while pinned. */
-  @media (min-width: 1000px) {
-    .track {
-      display: flex;
-      gap: 20px;
-      max-width: none;
-      width: max-content;
-      padding-right: 0;
-      margin: 0;
-      padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
-    }
-    .step {
-      width: 440px;
-      min-height: 460px;
-    }
-    .track::after {
-      content: '';
-      flex: none;
-      width: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
-    }
-  }
-  .step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 32px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+    gap: 48px 32px;
+    margin-top: clamp(48px, 6vw, 96px);
   }
   .num {
-    position: absolute;
-    right: 20px;
-    top: 4px;
-    font-size: 132px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.06em;
-    color: transparent;
-    -webkit-text-stroke: 1px #2a2a30;
-    pointer-events: none;
-  }
-  .step .h3 {
-    margin: 64px 0 12px;
-    font-size: 30px;
-  }
-  .step p {
-    font-size: 16px;
-  }
-  .step ul {
-    display: grid;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 28px;
-  }
-  .step ul li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14.5px;
-    color: var(--muted);
-  }
-  .step ul li::before {
-    content: '';
-    width: 14px;
-    height: 1px;
-    background: var(--accent);
-  }
-  .progress {
-    display: none;
-    height: 1px;
-    margin-top: 40px;
-    background: var(--line);
-  }
-  .progress i {
     display: block;
-    height: 100%;
-    background: var(--text);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
+    margin-bottom: 20px;
+    font-size: clamp(88px, 9vw, 150px);
+    font-weight: 640;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--accent);
   }
-  @media (min-width: 1000px) {
-    .progress {
-      display: block;
-    }
+  .steps p,
+  .principles p {
+    margin-top: 12px;
+    max-width: 30em;
+    font-size: 17px;
   }
-
+  .steps ul {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 600;
+  }
   .principles {
     display: grid;
-    gap: 1px;
-    margin-top: clamp(64px, 8vw, 96px);
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+    gap: 32px;
+    margin-top: clamp(64px, 8vw, 120px);
+    padding-top: 40px;
+    border-top: 2px solid var(--bg);
+  }
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   @media (min-width: 900px) {
     .principles {
       grid-template-columns: repeat(3, 1fr);
     }
   }
-  .principles li {
-    padding: 32px 28px;
-    background: var(--surface);
-  }
-  .principles p {
-    margin-top: 8px;
-    font-size: 16px;
+  @media (min-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 </style>
