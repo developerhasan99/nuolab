@@ -27,7 +27,7 @@ npm run build    # outputs to dist/
 
 ## Deploy
 
-Every push to `main` (or the current working branch) builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`.
 In the repository's **Settings → Pages**, the source must be set to **GitHub Actions**.
 
 ### Connecting nuolab.dev

@@ -1,13 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import landing from '../assets/work/uddokta-landing-page.webp';
-import fakeOrders from '../assets/work/uddokta-fake-orders.webp';
+import store from '../assets/work/uddokta-online-store.webp';
 
 const facts = [
   { k: 'Product', v: 'Multi-tenant SaaS' },
   { k: 'Market', v: 'Online sellers in Bangladesh' },
   { k: 'Languages', v: 'Bangla and English' },
   { k: 'Status', v: 'Live at uddokta.co' },
+];
+
+const features = [
+  'Fake-order protection: block lists, hourly limits per number and repeat-order flags',
+  'A call list of buyers who left before finishing their order',
+  'Advance or full payment by bKash, Nagad, Rocket or bank',
+  'One-click Steadfast booking, with the buyer’s delivery record',
+  'Tiered package prices, buy X get Y and automatic offers',
+  'Photo reviews, only from buyers whose order was delivered',
+  'Real profit from delivered orders, after cost price',
+  'Run the shop from Claude or ChatGPT, with every change logged',
 ];
 
 const internals = [
@@ -27,9 +38,8 @@ const internals = [
       <div>
         <h2 class="h2" data-split>Uddokta Commerce</h2>
         <p class="lead" data-reveal>
-          Commerce software for people in Bangladesh who sell through Facebook ads and cash on delivery. One dashboard
-          replaces the spreadsheets, notebooks and separate apps: landing pages, orders, fake-order protection, courier
-          booking and real profit.
+          Our own product: an online store platform built for sellers in Bangladesh. One dashboard runs the whole shop: a page builder, a
+          full online store, orders, bKash and Nagad payments, courier booking and real profit.
         </p>
       </div>
     </div>
@@ -53,15 +63,15 @@ const internals = [
               src={landing}
               widths={[260, 520]}
               sizes="240px"
-              alt="A product landing page on a phone with a built-in order form and delivery options"
+              alt="A date-palm jaggery landing page on a phone, made with the Uddokta Commerce page builder"
             />
           </div>
         </div>
         <div class="card-body">
           <h3 class="h3">Landing pages that take orders</h3>
           <p class="muted">
-            A drag-and-drop page builder with the order form built in. Separate styles for phone and desktop, drafts that
-            only go live on publish, and pages light enough to open fast from an ad on a phone.
+            A drag-and-drop page builder with the order form built in. The product story, the package prices and the
+            checkout sit on one page, ready to open from an ad on a phone.
           </p>
         </div>
       </article>
@@ -70,19 +80,20 @@ const internals = [
         <div class="card-media media-wide">
           <div data-parallax>
             <Image
-              src={fakeOrders}
-              widths={[560, 1108]}
+              src={store}
+              widths={[560, 1108, 1600]}
               sizes="(min-width: 900px) 520px, 90vw"
-              alt="A list of incomplete orders with call buttons, and a notice that a number was blocked after refusing three parcels"
+              alt="The home page of Pure food store, a demo online store, on a computer"
             />
           </div>
         </div>
         <div class="card-body">
-          <h3 class="h3">Fewer fake orders, more recovered ones</h3>
+          <h3 class="h3">A full online store</h3>
           <p class="muted">
-            Returned parcels are the biggest cost in cash on delivery. Per-number rate limits, a block list, repeat-order
-            flags and a call list of buyers who left mid-checkout.
+            Header, product, collection, cart and checkout pages, all laid out in the same page builder. Product filters,
+            search that works in Bangla, and the shop’s own domain.
           </p>
+          <a class="demo" href="https://demo.uddokta.live/" target="_blank" rel="noopener">Open the demo store ↗</a>
         </div>
       </article>
 
@@ -90,6 +101,13 @@ const internals = [
         <p class="caption">Under the hood</p>
         <ul class="checks">
           {internals.map((i) => <li>{i}</li>)}
+        </ul>
+      </article>
+
+      <article class="card card-list card-wide spot" data-reveal>
+        <p class="caption">Also in the product</p>
+        <ul class="checks">
+          {features.map((f) => <li>{f}</li>)}
         </ul>
       </article>
     </div>
@@ -133,6 +151,9 @@ const internals = [
     }
     .card-tall {
       grid-row: span 2;
+    }
+    .card-wide {
+      grid-column: 1 / -1;
     }
   }
   .card {
@@ -187,6 +208,13 @@ const internals = [
   .card-body p {
     margin-top: 10px;
     max-width: 32em;
+  }
+  .demo {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .card-list {
     padding: 28px;
