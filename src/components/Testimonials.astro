@@ -1,53 +1,57 @@
 ---
-// Sample quotes. When a real one replaces a sample, remove its `sample: true` so the tag goes away.
+// Invented quotes, shown only in `npm run dev`. Put in a real review and set `verified: true` to publish it.
 const quotes = [
   {
     text: 'I sent them a voice note and a photo of a whiteboard. A few weeks later my team was arguing about which button to press first, on software that actually existed.',
-    name: 'Client name',
+    name: 'Tanvir Rahman',
     role: 'Founder, online shop',
-    sample: true,
+    verified: false,
   },
   {
     text: 'The highest praise I can give our dashboard: nobody talks about it any more. It just works, and we get on with the day.',
-    name: 'Client name',
+    name: 'Farhana Akter',
     role: 'Operations lead, logistics company',
-    sample: true,
+    verified: false,
   },
   {
     text: 'They talked me out of half my feature list. I was annoyed for a day and grateful ever since.',
-    name: 'Client name',
+    name: 'Imran Chowdhury',
     role: 'Product owner, SaaS startup',
-    sample: true,
+    verified: false,
   },
 ];
+const shown = quotes.filter((q) => q.verified || import.meta.env.DEV);
 ---
 
-<section class="section" id="testimonials">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="caption" data-reveal><b>[</b> Testimonials <b>]</b></p>
-      <div>
-        <h2 class="h2" data-split>In our clients’ words.</h2>
+{
+  shown.length > 0 && (
+    <section class="section" id="testimonials">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="caption" data-reveal><b>[</b> Testimonials <b>]</b></p>
+          <div>
+            <h2 class="h2" data-split>In our clients’ words.</h2>
+          </div>
+        </div>
+        <ul class="quotes">
+          {
+            shown.map((q) => (
+              <li class="spot" data-reveal>
+                <figure>
+                  <blockquote>“{q.text}”</blockquote>
+                  <figcaption>
+                    <span>{q.name}</span>
+                    <span class="muted">{q.role}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-    </div>
-    <ul class="quotes">
-      {
-        quotes.map((q) => (
-          <li class="spot" data-reveal>
-            <figure>
-              {q.sample && <span class="caption sample">Sample</span>}
-              <blockquote>“{q.text}”</blockquote>
-              <figcaption>
-                <span>{q.name}</span>
-                <span class="muted">{q.role}</span>
-              </figcaption>
-            </figure>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
+    </section>
+  )
+}
 
 <style>
   .quotes {
@@ -67,13 +71,8 @@ const quotes = [
     margin: 0;
     padding: 28px;
   }
-  .sample {
-    padding: 5px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 99px;
-  }
   blockquote {
-    margin: 24px 0 36px;
+    margin: 0 0 36px;
     font-size: 19px;
     line-height: 1.45;
     letter-spacing: -0.015em;
