@@ -62,6 +62,8 @@ const mail = `mailto:${site.email}`;
     background-clip: text;
     color: transparent;
     user-select: none;
+    /* The glyph boxes overflow the tight line-height and would cover the links above. */
+    pointer-events: none;
   }
   .mark span {
     display: inline-block;
